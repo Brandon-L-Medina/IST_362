@@ -7,3 +7,6 @@ venv/
 ENV/
 env.bak/
 venv.bak/
+.dbModule 3/AllCombined.txt
+Module 3/input_phrases
+Module 3/input_phrases.bin

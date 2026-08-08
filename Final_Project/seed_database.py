@@ -7,7 +7,7 @@ from pathlib import Path
 
 
 BASE_DIR = Path(__file__).resolve().parent
-DEFAULT_CSV_DIR = BASE_DIR / "UploadReady"
+DEFAULT_CSV_DIR = BASE_DIR / "data"
 DEFAULT_DATABASE = BASE_DIR / "final_project.db"
 
 
@@ -312,7 +312,7 @@ def seed_database(database_path: Path, csv_dir: Path) -> dict[str, int]:
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        description="Create and seed final_project.db from Final_Project/UploadReady CSV files."
+        description="Create and seed final_project.db from Final_Project/data CSV files."
     )
     parser.add_argument(
         "--database",

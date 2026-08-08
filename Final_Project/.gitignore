@@ -1,0 +1,34 @@
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# ---- Virtual environments ----
+venv_362/
+venv/
+.venv/
+env/
+
+# ---- Database (rebuild with: python scripts/build_db.py) ----
+final_project.db
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+*.db-wal
+*.db-shm
+
+# ---- OpenClaw / secrets ----
+# Never commit the gateway config — it holds a live auth token.
+.openclaw/
+openclaw.json
+*.token
+
+# ---- OS / editor cruft ----
+.DS_Store
+.idea/
+.vscode/
+*.swp

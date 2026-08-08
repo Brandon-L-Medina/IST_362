@@ -24,3 +24,34 @@ class VitalReading(BaseModel):
     value: float | None = None
     unit: str | None = None
     recorded_at: str | None = Field(default=None, description="ISO-8601 timestamp.")
+
+
+class LabResult(BaseModel):
+    found: bool = Field(description="False when no matching lab result exists.")
+    name: str | None = None
+    value: float | None = None
+    unit: str | None = None
+    recorded_at: str | None = None
+    reference_low: float | None = None
+    reference_high: float | None = None
+    range_status: str | None = Field(
+        default=None, description="below | normal | above | unknown (from the data's own range)."
+    )
+    is_anomaly: bool | None = Field(
+        default=None, description="True when the value is outside its reference range."
+    )
+    trend: str | None = Field(
+        default=None, description="rising | falling | stable | insufficient_data."
+    )
+    change_from_previous: float | None = None
+    readings_considered: int | None = None
+
+
+class LabResultList(BaseModel):
+    count: int
+    results: list[LabResult]
+
+
+class LabTestList(BaseModel):
+    count: int
+    tests: list[str]
